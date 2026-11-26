@@ -20,7 +20,7 @@ public class Crystal extends Module {
     BooleanSetting place = new BooleanSetting("place", "if off, then it doesnt place crystals at all", true);
 
     public Crystal() {
-        super("Crystal", "automatically places and breaks end crystals", InputConstants.KEY_Y, Category.combat);
+        super("Crystal", "automatically places and breaks end crystals", InputConstants.KEY_Y, Category.COMBAT);
     }
     private int ts1 = 0;
     private int ts2 = 0;

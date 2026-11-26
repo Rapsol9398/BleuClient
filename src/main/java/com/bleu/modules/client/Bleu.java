@@ -5,7 +5,6 @@ import com.bleu.modules.Module;
 import com.bleu.settings.BooleanSetting;
 import com.bleu.settings.NumbSetting;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.api.ClientModInitializer;
 
 public class Bleu extends Module {
 
@@ -13,7 +12,7 @@ public class Bleu extends Module {
     private BooleanSetting crit = new BooleanSetting("crit", "ignores delay if able to crit", true);
 
     public Bleu() {
-        super("Bleu", "GUI and client settings",  InputConstants.KEY_RSHIFT, Category.client);
+        super("Bleu", "GUI and client settings",  InputConstants.KEY_RSHIFT, Category.CLIENT);
         addSetting(delay);
         addSetting(crit);
     }

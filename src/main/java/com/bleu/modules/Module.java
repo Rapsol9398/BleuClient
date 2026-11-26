@@ -2,6 +2,8 @@ package com.bleu.modules;
 
 import com.bleu.gui.Category;
 import com.bleu.settings.Setting;
+import com.mojang.authlib.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,6 +15,7 @@ public abstract class Module { //abstract so ..new Module is no possible
     private int keybind;
     private final Category category;
     private boolean enabled;
+    protected static final Minecraft mc = Minecraft.getInstance();
 
     public Module(String name, String desc, int keybind, Category category) {
         this.name = name;

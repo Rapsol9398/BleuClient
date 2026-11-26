@@ -1,6 +1,7 @@
 package com.bleu.modules;
 
 import com.bleu.modules.client.Bleu;
+import com.bleu.modules.combat.Crystal;
 import com.bleu.modules.world.TestModule;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -14,6 +15,7 @@ public class Modules {
     public Modules() {
         modules.add(new TestModule());
         modules.add(new Bleu());
+        modules.add(new Crystal());
     }
 
     private void keybinding() {

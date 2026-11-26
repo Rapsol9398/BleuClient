@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "bleuclient",
+	"version": "${version}",
+	"name": "BleuClient",
+	"description": "this is bleu client. definitly not a bleu de chanel reference lol",
+	"authors": [
+		"Rapsol9398"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/bleuclient/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.bleu.BleuClient"
+		]
+	},
+	"mixins": [
+		"bleuclient.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

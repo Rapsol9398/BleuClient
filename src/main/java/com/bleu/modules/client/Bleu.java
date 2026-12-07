@@ -20,7 +20,7 @@ public class Bleu extends Module {
 
     @Override
     protected void onEnable(){
-        mc.gui.setScreen(new ClickGui());
+        mc.gui.setScreen(new ClickGui(this));
     }
     @Override
     protected void onDisable(){

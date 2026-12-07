@@ -1,8 +1,11 @@
 package com.bleu.gui;
 
+import com.bleu.BleuClient;
+import com.bleu.modules.Modules;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import com.bleu.modules.Module;
 
 public class ClickGui extends Screen {
     public ClickGui(Module module) {
@@ -14,8 +17,11 @@ public class ClickGui extends Screen {
     private static final int HEADER_COLOR = 0xFF5865F2;
     private static final int TEXT_COLOR = 0xFFFFFFFF;
 
-    private static final int PANEL_WIDTH = 5;
-    private static final int PANEL_GAP = 50;
+    private static final int MODULE_OFF = 0xFF2B2D31;
+    private static final int MODULE_ON = 0xFF4752C4;
+
+    private static final int PANEL_GAP = 5;
+    private static final int PANEL_WIDTH = 50;
 
 
     @Override
@@ -24,14 +30,26 @@ public class ClickGui extends Screen {
 
         Category[] categories = Category.values();
         for (int i = 0; i < categories.length; i++) {
-            int x1 = 10 + i * (PANEL_WIDTH + PANEL_GAP);
+            int x1 = 10 + i * (PANEL_GAP + PANEL_WIDTH);
             int y1 = 15;
-            int x2 = x1 + PANEL_GAP;
+            int x2 = x1 + PANEL_WIDTH;
             int y2 = y1 + 12;
 
             graphics.fill(x1, y1, x2, y2, HEADER_COLOR);
             drawText(graphics, categories[i].getDisplayName(), x1 +4, y1 +3);
             //graphics.text(font, categories[i].getDisplayName(), x1 + 4, y1 + 4, TEXT_COLOR);
+
+            int moduleY = y2;
+            int moduleHeight = 12;
+
+            for (Module m : BleuClient.getModules().getModules()) {
+                if (m.getCategory() != categories[i]) continue;
+
+                if (m.isEnabled()) graphics.fill(x1, moduleY, x2, moduleY+moduleHeight, MODULE_ON);
+                else graphics.fill(x1, moduleY, x2, moduleY+moduleHeight, MODULE_OFF);;
+                drawText(graphics, m.getName(), x1+4, moduleY+3);
+                moduleY+=12;
+            }
         }
     }
 
@@ -42,6 +60,11 @@ public class ClickGui extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    }
+
+    @Override
+    public void removed() {
+        module.setEnabled(false);
     }
 
     private void drawText(GuiGraphicsExtractor graphics, String text, int x, int y) {

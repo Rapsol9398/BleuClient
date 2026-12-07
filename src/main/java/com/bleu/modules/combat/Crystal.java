@@ -32,7 +32,7 @@ public class Crystal extends Module {
             if (!rotate && place.getValue()) {
                 if (ts2 >= placeDelay.getValue()) {
                     interact();
-                    System.out.println("placed");
+                    //System.out.println("placed");
                     ts2 = 0;
                     rotate = true;
                 } else ts2++;
@@ -40,7 +40,7 @@ public class Crystal extends Module {
             if (rotate) {
                 if (ts1 >= attackDelay.getValue()) {
                     attack();
-                    System.out.println("attacked");
+                    //System.out.println("attacked");
                     ts1 = 0;
                     rotate = false;
                 } else ts1++;

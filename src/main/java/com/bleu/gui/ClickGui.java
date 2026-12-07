@@ -4,6 +4,7 @@ import com.bleu.BleuClient;
 import com.bleu.modules.Modules;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import com.bleu.modules.Module;
 
@@ -12,6 +13,7 @@ public class ClickGui extends Screen {
         super(Component.literal("BleuGui"));
         this.module = module;
     }
+
     private final Module module;
 
     private static final int HEADER_COLOR = 0xFF5865F2;
@@ -36,7 +38,7 @@ public class ClickGui extends Screen {
             int y2 = y1 + 12;
 
             graphics.fill(x1, y1, x2, y2, HEADER_COLOR);
-            drawText(graphics, categories[i].getDisplayName(), x1 +4, y1 +3);
+            drawText(graphics, categories[i].getDisplayName(), x1 + 4, y1 + 3);
             //graphics.text(font, categories[i].getDisplayName(), x1 + 4, y1 + 4, TEXT_COLOR);
 
             int moduleY = y2;
@@ -45,12 +47,47 @@ public class ClickGui extends Screen {
             for (Module m : BleuClient.getModules().getModules()) {
                 if (m.getCategory() != categories[i]) continue;
 
-                if (m.isEnabled()) graphics.fill(x1, moduleY, x2, moduleY+moduleHeight, MODULE_ON);
-                else graphics.fill(x1, moduleY, x2, moduleY+moduleHeight, MODULE_OFF);;
-                drawText(graphics, m.getName(), x1+4, moduleY+3);
-                moduleY+=12;
+                if (m.isEnabled()) graphics.fill(x1, moduleY, x2, moduleY + moduleHeight, MODULE_ON);
+                else graphics.fill(x1, moduleY, x2, moduleY + moduleHeight, MODULE_OFF);
+
+                drawText(graphics, m.getName(), x1 + 4, moduleY + 3);
+                moduleY += 12;
             }
         }
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        Category[] categories = Category.values();
+        for (int i = 0; i < categories.length; i++) {
+            int x1 = 10 + i * (PANEL_GAP + PANEL_WIDTH);
+            int y1 = 15;
+            int x2 = x1 + PANEL_WIDTH;
+            int y2 = y1 + 12;
+
+            int moduleY = y2;
+            int moduleHeight = 12;
+
+            for (Module m : BleuClient.getModules().getModules()) {
+                if (m.getCategory() != categories[i]) continue;
+                boolean hit = event.x() >= x1 &&
+                        event.x() <= x2 &&
+                        event.y() >= moduleY &&
+                        event.y() <= moduleY + moduleHeight;
+                //toggle
+                if     (event.button() == 1 && hit) {
+                    m.toggle();
+                    return true;
+                }
+                //settings
+                if     (event.button() == 3 && hit) {
+                    //m.toggle();
+                    return true;
+                }
+                moduleY += 12;
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override

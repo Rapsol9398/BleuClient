@@ -24,6 +24,6 @@ public class Bleu extends Module {
     }
     @Override
     protected void onDisable(){
-
+        mc.gui.setScreen(null);
     }
 }

@@ -2,6 +2,7 @@ package com.bleu.modules;
 
 import com.bleu.modules.client.Bleu;
 import com.bleu.modules.combat.Crystal;
+import com.bleu.modules.combat.Totem;
 import com.bleu.modules.world.TestModule;
 import com.bleu.modules.world.TestModule2;
 import com.bleu.modules.world.TestModule3;
@@ -20,6 +21,7 @@ public class Modules {
         modules.add(new Crystal());
         modules.add(new TestModule2());
         modules.add(new TestModule3());
+        modules.add(new Totem());
     }
 
     private void keybinding() {

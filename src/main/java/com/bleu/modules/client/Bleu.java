@@ -13,7 +13,7 @@ public class Bleu extends Module {
     private BooleanSetting crit = new BooleanSetting("crit", "ignores delay if able to crit", true);
 
     public Bleu() {
-        super("Bleu", "GUI and client settings",  InputConstants.KEY_RSHIFT, Category.CLIENT);
+        super("Bleu", "GUI and client settings",  InputConstants.KEY_DELETE, Category.CLIENT);
         addSetting(delay);
         addSetting(crit);
     }

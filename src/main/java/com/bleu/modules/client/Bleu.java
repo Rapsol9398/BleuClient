@@ -1,6 +1,7 @@
 package com.bleu.modules.client;
 
 import com.bleu.gui.Category;
+import com.bleu.gui.ClickGui;
 import com.bleu.modules.Module;
 import com.bleu.settings.BooleanSetting;
 import com.bleu.settings.NumbSetting;
@@ -19,10 +20,10 @@ public class Bleu extends Module {
 
     @Override
     protected void onEnable(){
-        System.out.println("Desc: " + crit.getDesc() + ", Value: " + crit.getValue());
+        mc.gui.setScreen(new ClickGui());
     }
     @Override
     protected void onDisable(){
-        System.out.println("Desc: " + delay.getDesc() + ", Value: " + delay.getValue());
+
     }
 }

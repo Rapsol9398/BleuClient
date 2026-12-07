@@ -1,14 +1,16 @@
 package com.bleu.gui;
+
 public enum Category {
+    WORLD("World"),
+    RENDER("Render"),
+    CLIENT("Client"),
+    COMBAT("Combat");
 
-    WORLD("◌ World ◌"),
-    RENDER("ಠ Render ಠ"),
-    CLIENT("Ɔc Client Ɔc"),
-    COMBAT("⚔ Combat ⚔");
+    private final String displayName;
 
-    public String getName() {return name;}
-    private final String name;
-    Category(String name) {
-        this.name = name;
+    public String getDisplayName() {return displayName;}
+
+    Category(String displayName) {
+        this.displayName = displayName;
     }
 }

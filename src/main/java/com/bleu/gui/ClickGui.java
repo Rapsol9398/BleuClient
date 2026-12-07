@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import com.bleu.modules.Module;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 public class ClickGui extends Screen {
@@ -22,6 +23,10 @@ public class ClickGui extends Screen {
 
     private final Set<Module> expanded = new HashSet<>();
     private final Module module;
+
+    private NumbSetting dragging;
+    private int sliderStart;
+    private int sliderWidth;
 
     private static final int HEADER_COLOR = 0xFF111184;
     private static final int TEXT_COLOR = 0xFFA6A6F4;
@@ -83,7 +88,7 @@ public class ClickGui extends Screen {
                                 graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
                                 graphics.fill(x1+1, settingY, x1 + filledPart + 1, settingY + settingHeight, COLOR_TRUE);
 
-                                drawText(graphics, s.getName() + ": " + n.getValue(), x1+2, settingY + 2);
+                                drawText(graphics, s.getName() + ": " + String.format(Locale.ROOT, "%.1f", n.getValue()), x1+2, settingY + 2);
                             }
                             case ModeSetting mo -> {
                                 graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
@@ -144,11 +149,13 @@ public class ClickGui extends Screen {
                                 }
                             }
                             case NumbSetting n -> {
-                                float part = (float) ((event.x() - (x1 + 1)) / (x2 - x1 - 2));
-                                     if (hitSetting){
-                                        n.setValue(n.getMinValue() + part * (n.getMaxValue() - n.getMinValue()));
-                                        return true;
-                                     }
+                                if (hitSetting){
+                                    dragging = n;
+                                    sliderStart = x1 +1;
+                                    sliderWidth = x2 - x1 - 2;
+                                    setSliderValue(n, event.x(), sliderStart, sliderWidth);
+                                    return true;
+                                }
                             }
                             case ModeSetting mo -> {
                                 if (hitSetting) {
@@ -168,6 +175,21 @@ public class ClickGui extends Screen {
     }
 
     @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+        if (dragging != null) {
+            setSliderValue(dragging, event.x(), sliderStart, sliderWidth);
+            return true;
+        }
+        return super.mouseDragged(event, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        dragging = null;
+        return super.mouseReleased(event);
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }
@@ -179,6 +201,11 @@ public class ClickGui extends Screen {
     @Override
     public void removed() {
         module.setEnabled(false);
+    }
+
+    private void setSliderValue(NumbSetting n, double mouseX, int start, int width) {
+        float part = (float) ((mouseX - start) / width);
+        n.setValue(n.getMinValue() + part * (n.getMaxValue() - n.getMinValue()));
     }
 
     private void drawText(GuiGraphicsExtractor graphics, String text, int x, int y) {

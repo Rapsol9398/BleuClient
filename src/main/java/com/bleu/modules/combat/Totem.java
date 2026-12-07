@@ -23,9 +23,9 @@ public class Totem extends Module {
     private static final Minecraft mc = Minecraft.getInstance();
     private static final int OFFHAND_BUTTON = 40;
 
-    private final NumbSetting hotbarSlot = new NumbSetting("Hotbar slot", "Hotbar slot to keep a totem in (1-9)", 8f, 1f, 9f, 1f);
-    private final BooleanSetting moveMouse = new BooleanSetting("Move the Mouse", "Smoothly moves the cursor onto a totem", true);
-    private final NumbSetting cursorSpeed = new NumbSetting("Cursor speed", "How fast the cursor moves", 0.8f, 0.1f, 3f, 0.1f);
+    private final NumbSetting hotbarSlot = new NumbSetting( "slot", "Hotbar slot to keep a totem in (1-9)", 8f, 1f, 9f, 1f);
+    private final BooleanSetting moveMouse = new BooleanSetting("move", "Smoothly moves the cursor onto a totem", true);
+    private final NumbSetting cursorSpeed = new NumbSetting("speed", "How fast the cursor moves", 0.8f, 0.1f, 3f, 0.1f);
 
     private static Totem instance;
 

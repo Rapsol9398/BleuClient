@@ -1,7 +1,9 @@
 package com.bleu.gui;
 
 import com.bleu.BleuClient;
-import com.bleu.modules.Modules;
+import com.bleu.settings.BooleanSetting;
+import com.bleu.settings.ModeSetting;
+import com.bleu.settings.NumbSetting;
 import com.bleu.settings.Setting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -29,9 +31,11 @@ public class ClickGui extends Screen {
 
     private static final int SETTING = 0xFF4E55B1;
 
+    private static final int COLOR_TRUE = 0xFF2222E3;
+    //private static final int COLOR_FALSE = 0xFF676C98;
+
     private static final int PANEL_GAP = 5;
     private static final int PANEL_WIDTH = 50;
-
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
@@ -62,10 +66,32 @@ public class ClickGui extends Screen {
                 moduleY += 12;
                 int settingY = moduleY;
                 if (expanded.contains(m)) {
-                    for (Setting s : m.getSettings()) {
-                        //check what type s is and draw it (switch case?)
-                        graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
-                        drawText(graphics, s.getName(), x1 + 1, settingY + 2);
+                    for (Setting<?> s : m.getSettings()) {
+                        switch (s) {
+                            case BooleanSetting b -> {
+                                if (b.getValue()) {
+                                    graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, COLOR_TRUE);
+                                    drawText(graphics, s.getName(), x1+2, settingY + 2);
+                                } else {
+                                    graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
+                                    drawText(graphics, s.getName(), x1+2, settingY + 2);
+                                }
+                            }
+                            case NumbSetting n -> {
+                                float part = (n.getValue() - n.getMinValue()) / (n.getMaxValue() - n.getMinValue());
+                                int filledPart = (int) (part * (x2 - x1 - 2));
+                                graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
+                                graphics.fill(x1+1, settingY, x1 + filledPart + 1, settingY + settingHeight, COLOR_TRUE);
+
+                                drawText(graphics, s.getName() + ": " + n.getValue(), x1+2, settingY + 2);
+                            }
+                            case ModeSetting mo -> {
+                                graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
+                                drawText(graphics, mo.getValue(), x1+2, settingY + 2);
+                            }
+
+                            default -> throw new IllegalStateException("Unexpected value: " + s);
+                        }
                         settingY += settingHeight;
                         moduleY = settingY;
                     }
@@ -90,7 +116,6 @@ public class ClickGui extends Screen {
             for (Module m : BleuClient.getModules().getModules()) {
                 if (m.getCategory() != categories[i]) continue;
                 boolean hit = event.x() >= x1 && event.x() <= x2 && event.y() >= moduleY && event.y() <= moduleY + moduleHeight;
-
                 //toggle
                 if (event.button() == 1 && hit) {
                     m.toggle();
@@ -100,13 +125,39 @@ public class ClickGui extends Screen {
                 if (event.button() == 3 && hit) {
                     if (expanded.contains(m)) expanded.remove(m);
                     else expanded.add(m);
-
                     return true;
                 }
                 moduleY += 12;
                 int settingY = moduleY;
                 if (expanded.contains(m)) {
-                    for (Setting s : m.getSettings()) {
+                    for (Setting<?> s : m.getSettings()) {
+                        boolean hitSetting =
+                                event.x() >= x1 &&
+                                event.x() <= x2 &&
+                                event.y() >= settingY &&
+                                event.y() <= settingY + settingHeight;
+                        switch (s) {
+                            case BooleanSetting b -> {
+                                if (hitSetting) {
+                                    b.toggle();
+                                    return true;
+                                }
+                            }
+                            case NumbSetting n -> {
+                                float part = (float) ((event.x() - (x1 + 1)) / (x2 - x1 - 2));
+                                     if (hitSetting){
+                                        n.setValue(n.getMinValue() + part * (n.getMaxValue() - n.getMinValue()));
+                                        return true;
+                                     }
+                            }
+                            case ModeSetting mo -> {
+                                if (hitSetting) {
+                                    mo.cycle();
+                                    return true;
+                                }
+                            }
+                            default -> throw new IllegalStateException("Unexpected value: " + s);
+                        }
                         settingY += settingHeight;
                         moduleY = settingY;
                     }

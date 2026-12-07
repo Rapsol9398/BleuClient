@@ -21,13 +21,13 @@ public class ClickGui extends Screen {
     private final Set<Module> expanded = new HashSet<>();
     private final Module module;
 
-    private static final int HEADER_COLOR = 0xFF5865F2;
-    private static final int TEXT_COLOR = 0xFFFFFFFF;
+    private static final int HEADER_COLOR = 0xFF111184;
+    private static final int TEXT_COLOR = 0xFFA6A6F4;
 
-    private static final int MODULE_OFF = 0xFF2B2D31;
-    private static final int MODULE_ON = 0xFF4752C4;
+    private static final int MODULE_OFF = 0xFF323232;
+    private static final int MODULE_ON = 0xFF2222E3;
 
-    private static final int SETTING = 0xFF473233;
+    private static final int SETTING = 0xFF4E55B1;
 
     private static final int PANEL_GAP = 5;
     private static final int PANEL_WIDTH = 50;
@@ -64,7 +64,7 @@ public class ClickGui extends Screen {
                 if (expanded.contains(m)) {
                     for (Setting s : m.getSettings()) {
                         //check what type s is and draw it (switch case?)
-                        graphics.fill(x1, settingY, x2, settingY + settingHeight, SETTING);
+                        graphics.fill(x1+1, settingY, x2-1, settingY + settingHeight, SETTING);
                         drawText(graphics, s.getName(), x1 + 1, settingY + 2);
                         settingY += settingHeight;
                         moduleY = settingY;
